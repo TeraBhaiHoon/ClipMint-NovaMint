@@ -38,6 +38,9 @@ export default function JobsPage() {
         const scope = createLoadScope();
         const accountId = account?.id;
         let currentJobs: Job[] = [];
+        // Account identity changed: discard the previous account's rows before
+        // the new query resolves so stale data is never displayed.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setJobs([]);
         setDataAccountId(null);
         setError(null);

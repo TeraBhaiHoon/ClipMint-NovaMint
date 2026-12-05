@@ -10,7 +10,10 @@
     "test:dashboard": "node --test tests/dashboard.test.mjs",
     "test:loading": "node --test tests/load-scope.test.mjs tests/scoped-dashboard-loading.test.mjs tests/job-detail-loading.test.mjs tests/new-video-usage.test.mjs",
     "test:homepage": "node --test tests/homepage.test.mjs",
-    "test:quota": "node --test tests/quota-routes.test.mjs tests/gateway-quota.test.mjs"
+    "test:quota": "node --test tests/quota-routes.test.mjs tests/gateway-quota.test.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@supabase/ssr": "^0.9.0",
@@ -18,19 +21,21 @@
     "aws4fetch": "^1.0.20",
     "cashfree-pg": "^6.0.6",
     "lucide-react": "^0.577.0",
-    "next": "16.1.6",
+    "next": "16.5.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "resend": "^6.9.3"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.171.0"
   }
 }

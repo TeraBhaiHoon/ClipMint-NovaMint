@@ -54,6 +54,9 @@ export default function SettingsPage() {
         const email = account?.email;
         const actions = accountId && email !== undefined ? { accountId, email, save: createLoadScope(), password: createLoadScope() } : null;
         actionsRef.current = actions;
+        // Account identity changed: reset every pending action/state so the
+        // previous account's result or spinner cannot leak into this one.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSaving(false);
         setResetPending(false);
         setResetSent(false);
@@ -99,6 +102,9 @@ export default function SettingsPage() {
     useEffect(() => {
         const scope = createLoadScope();
         const accountId = account?.id;
+        // Switching account or tab: drop the prior payment list immediately so
+        // another scope's records are never shown while the next query loads.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setPayments([]);
         setPaymentAccountId(null);
         setPaymentLoading(true);
