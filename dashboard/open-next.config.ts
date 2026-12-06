@@ -1,5 +1,12 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-// Default in-memory incremental cache is sufficient for this dashboard; add an
-// R2 cache override here only if server-side ISR/caching is introduced.
-export default defineCloudflareConfig({});
+// `defineCloudflareConfig` only forwards a fixed set of keys, so spread its
+// result and add `buildCommand` at the top level. OpenNext's default is
+// `npm run build`, which now runs OpenNext itself — that would recurse.
+// `next build` is the actual Next compile step OpenNext needs.
+const cloudflare = defineCloudflareConfig({});
+
+export default {
+  ...cloudflare,
+  buildCommand: "next build",
+};
